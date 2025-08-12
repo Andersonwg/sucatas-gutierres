@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sucatas Gutierres - Reciclagem Responsável</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --yellow-primary: #FFD700;
+            --yellow-secondary: #FFF200;
+            --green-primary: #228B22;
+            --green-secondary: #32CD32;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--yellow-primary) 0%, var(--yellow-secondary) 50%, var(--green-primary) 100%);
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FFD700 0%, #FFF200 30%, #32CD32 100%);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-secondary));
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(34, 139, 34, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--green-primary);
+            color: var(--green-primary);
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--green-primary);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .process-step {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .process-step:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 2px 2px 3px #999;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .logo-hero {
+            width: 120px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+        
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #2d5016;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            line-height: 1.2;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .process-step {
+                margin-bottom: 20px;
+            }
+        }
+        
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .process-step h4 {
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-top: 10px;
+            color: var(--green-primary);
+        }
+        
+        .benefit-item h4 {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-top: 15px;
+            color: var(--green-primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/5511970493968?text=Olá! Gostaria de saber mais sobre os serviços da Sucatas Gutierres." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="navbar fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <img src="https://page.gensparksite.com/v1/base64_upload/c5cb77d8af061ebb6500cf2f711f0e6a" alt="Sucatas Gutierres" class="h-12 w-auto">
+                    <span class="ml-3 text-xl font-bold" style="color: var(--green-primary);">Sucatas Gutierres</span>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#home" class="text-gray-700 hover:text-green-600">Início</a>
+                    <a href="#sobre" class="text-gray-700 hover:text-green-600">Sobre</a>
+                    <a href="#servicos" class="text-gray-700 hover:text-green-600">Serviços</a>
+                    <a href="#contato" class="text-gray-700 hover:text-green-600">Contato</a>
+                </div>
+                <a href="https://wa.me/5511970493968?text=Olá! Gostaria de solicitar um orçamento." class="btn-primary">
+                    <i class="fab fa-whatsapp mr-2"></i>Contato
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section flex items-center">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <img src="https://page.gensparksite.com/v1/base64_upload/c5cb77d8af061ebb6500cf2f711f0e6a" alt="Sucatas Gutierres" class="logo-hero mx-auto">
+                <h1 class="hero-title mb-6 max-w-4xl mx-auto">
+                    FERRO VELHO WEB AQUI TRANSFORMAMOS RESÍDUOS EM RECURSO
+                </h1>
+                <p class="text-xl text-green-800 mb-8 max-w-3xl mx-auto leading-relaxed">
+                    Especialistas em reciclagem de cobre, latinha, ferro, plástico, papelão e muito mais, com mais de duas décadas de experiência. Contribuímos para um mundo mais sustentável através de processos eficientes e responsáveis.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="https://wa.me/5511970493968?text=Olá! Gostaria de solicitar um orçamento para reciclagem." class="btn-primary text-lg px-8 py-4">
+                        <i class="fab fa-whatsapp mr-2"></i>Solicitar Orçamento
+                    </a>
+                    <a href="#servicos" class="btn-secondary text-lg px-8 py-4">
+                        <i class="fas fa-info-circle mr-2"></i>Saiba Mais
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="stats-card">
+                    <div class="text-4xl font-bold mb-2" style="color: var(--green-primary);">20+</div>
+                    <p class="text-gray-600">Anos de Experiência</p>
+                </div>
+                <div class="stats-card">
+                    <div class="text-4xl font-bold mb-2" style="color: var(--green-primary);">1.000.000+</div>
+                    <p class="text-gray-600">Toneladas Recicladas</p>
+                </div>
+                <div class="stats-card">
+                    <div class="text-4xl font-bold mb-2" style="color: var(--green-primary);">500+</div>
+                    <p class="text-gray-600">Clientes Satisfeitos</p>
+                </div>
+                <div class="stats-card">
+                    <div class="text-4xl font-bold mb-2" style="color: var(--green-primary);">24h</div>
+                    <p class="text-gray-600">Atendimento</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4" style="color: var(--green-primary);">Sobre a Sucatas Gutierres</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Há mais de duas décadas transformando resíduos em recursos valiosos
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://page.gensparksite.com/v1/base64_upload/c5cb77d8af061ebb6500cf2f711f0e6a" alt="Sucatas Gutierres" class="w-64 h-auto mx-auto mb-8">
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-6" style="color: var(--green-primary);">Nossa História</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        A Sucatas Gutierres nasceu com o propósito de contribuir para um mundo mais sustentável. Com mais de 20 anos de experiência no mercado, somos especialistas em transformar materiais descartados em recursos valiosos.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Nossa expertise abrange a reciclagem de diversos materiais: cobre, alumínio (latinhas), ferro, plásticos, papelão e muito mais. Atendemos toda São Paulo e Grande São Paulo com serviços de coleta e reciclagem responsável.
+                    </p>
+                    <a href="https://wa.me/5511970493968?text=Olá! Gostaria de conhecer mais sobre a história da empresa." class="btn-primary">
+                        <i class="fab fa-whatsapp mr-2"></i>Entre em Contato
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicos" class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4" style="color: var(--green-primary);">Nossos Serviços</h2>
+                <p class="text-xl text-gray-600">
+                    Soluções completas em reciclagem para empresas e pessoas físicas
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: var(--yellow-primary);">
+                            <i class="fas fa-industry text-2xl" style="color: var(--green-primary);"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4" style="color: var(--green-primary);">Reciclagem de Metais</h3>
+                        <p class="text-gray-600">
+                            Especializados em cobre, alumínio, ferro, aço inox e outros metais. Oferecemos os melhores preços do mercado.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5511970493968?text=Olá! Gostaria de saber mais sobre reciclagem de metais." class="btn-primary w-full text-center">
+                        <i class="fab fa-whatsapp mr-2"></i>Solicitar Cotação
+                    </a>
+                </div>
+                
+                <div class="card">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: var(--yellow-primary);">
+                            <i class="fas fa-recycle text-2xl" style="color: var(--green-primary);"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4" style="color: var(--green-primary);">Coleta Especializada</h3>
+                        <p class="text-gray-600">
+                            Serviço de coleta em toda São Paulo e Grande São Paulo. Equipamentos adequados para transporte seguro.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5511970493968?text=Olá! Preciso de coleta especializada." class="btn-primary w-full text-center">
+                        <i class="fab fa-whatsapp mr-2"></i>Agendar Coleta
+                    </a>
+                </div>
+                
+                <div class="card">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: var(--yellow-primary);">
+                            <i class="fas fa-handshake text-2xl" style="color: var(--green-primary);"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4" style="color: var(--green-primary);">Consultoria Ambiental</h3>
+                        <p class="text-gray-600">
+                            Orientação para empresas sobre descarte consciente e certificações ambientais. Processos sustentáveis.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5511970493968?text=Olá! Preciso de consultoria ambiental." class="btn-primary w-full text-center">
+                        <i class="fab fa-whatsapp mr-2"></i>Consultar Especialista
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4" style="color: var(--green-primary);">Como Funciona</h2>
+                <p class="text-xl text-gray-600">
+                    Processo simples e eficiente em 5 etapas
+                </p>
+            </div>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-full flex items-center justify-center" style="background: var(--yellow-primary);">
+                        <span class="font-bold text-lg" style="color: var(--green-primary);">1</span>
+                    </div>
+                    <h4>Contato Inicial</h4>
+                    <p class="text-gray-600 text-sm mt-2">Entre em contato via WhatsApp</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-full flex items-center justify-center" style="background: var(--yellow-primary);">
+                        <span class="font-bold text-lg" style="color: var(--green-primary);">2</span>
+                    </div>
+                    <h4>Avaliação</h4>
+                    <p class="text-gray-600 text-sm mt-2">Análise do material e cotação</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-full flex items-center justify-center" style="background: var(--yellow-primary);">
+                        <span class="font-bold text-lg" style="color: var(--green-primary);">3</span>
+                    </div>
+                    <h4>Agendamento</h4>
+                    <p class="text-gray-600 text-sm mt-2">Marcamos a coleta em local</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-full flex items-center justify-center" style="background: var(--yellow-primary);">
+                        <span class="font-bold text-lg" style="color: var(--green-primary);">4</span>
+                    </div>
+                    <h4>Coleta</h4>
+                    <p class="text-gray-600 text-sm mt-2">Retirada com equipamentos adequados</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-full flex items-center justify-center" style="background: var(--yellow-primary);">
+                        <span class="font-bold text-lg" style="color: var(--green-primary);">5</span>
+                    </div>
+                    <h4>Pagamento</h4>
+                    <p class="text-gray-600 text-sm mt-2">Pagamento imediato após coleta</p>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="https://wa.me/5511970493968?text=Olá! Gostaria de iniciar o processo de reciclagem." class="btn-primary text-lg px-8 py-4">
+                    <i class="fab fa-whatsapp mr-2"></i>Começar Agora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Environmental Benefits -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4" style="color: var(--green-primary);">Benefícios Ambientais</h2>
+                <p class="text-xl text-gray-600">
+                    Cada material reciclado contribui para um planeta mais sustentável
+                </p>
+            </div>
+            <div class="benefits-grid">
+                <div class="text-center benefit-item">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: var(--yellow-primary);">
+                        <i class="fas fa-leaf text-2xl" style="color: var(--green-primary);"></i>
+                    </div>
+                    <h4>Redução de Poluição</h4>
+                    <p class="text-gray-600 text-sm mt-2">Diminui contaminação do solo e água</p>
+                </div>
+                
+                <div class="text-center benefit-item">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: var(--yellow-primary);">
+                        <i class="fas fa-battery-quarter text-2xl" style="color: var(--green-primary);"></i>
+                    </div>
+                    <h4>Economia de Energia</h4>
+                    <p class="text-gray-600 text-sm mt-2">Menor gasto energético na produção</p>
+                </div>
+                
+                <div class="text-center benefit-item">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: var(--yellow-primary);">
+                        <i class="fas fa-tree text-2xl" style="color: var(--green-primary);"></i>
+                    </div>
+                    <h4>Preservação Ambiental</h4>
+                    <p class="text-gray-600 text-sm mt-2">Proteção de recursos naturais</p>
+                </div>
+                
+                <div class="text-center benefit-item">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: var(--yellow-primary);">
+                        <i class="fas fa-globe text-2xl" style="color: var(--green-primary);"></i>
+                    </div>
+                    <h4>Impacto Positivo</h4>
+                    <p class="text-gray-600 text-sm mt-2">Contribuição para sustentabilidade global</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-padding bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4" style="color: var(--green-primary);">Depoimentos</h2>
+                <p class="text-xl text-gray-600">
+                    O que nossos clientes dizem sobre nossos serviços
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card">
+                    <div class="text-center">
+                        <div class="text-yellow-400 text-2xl mb-4">★★★★★</div>
+                        <p class="text-gray-600 italic mb-6">
+                            "Excelente atendimento! Preços justos e coleta pontual. Recomendo a Sucatas Gutierres para quem precisa de serviços de reciclagem profissional."
+                        </p>
+                        <div class="font-bold" style="color: var(--green-primary);">Carlos Silva</div>
+                        <div class="text-sm text-gray-500">Empresário</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="text-center">
+                        <div class="text-yellow-400 text-2xl mb-4">★★★★★</div>
+                        <p class="text-gray-600 italic mb-6">
+                            "Trabalham com transparência e responsabilidade ambiental. Sempre cumprem prazos e oferecem bom valor pelos materiais."
+                        </p>
+                        <div class="font-bold" style="color: var(--green-primary);">Ana Santos</div>
+                        <div class="text-sm text-gray-500">Indústria Metalúrgica</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="text-center">
+                        <div class="text-yellow-400 text-2xl mb-4">★★★★★</div>
+                        <p class="text-gray-600 italic mb-6">
+                            "Parceria sólida há anos. Equipe capacitada e processos bem organizados. Confiança total nos serviços prestados."
+                        </p>
+                        <div class="font-bold" style="color: var(--green-primary);">João Oliveira</div>
+                        <div class="text-sm text-gray-500">Construção Civil</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="section-padding bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4" style="color: var(--green-primary);">Entre em Contato</h2>
+                <p class="text-xl text-gray-600">
+                    Estamos prontos para atender você com excelência
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6" style="color: var(--green-primary);">Informações de Contato</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--yellow-primary);">
+                                <i class="fab fa-whatsapp text-xl" style="color: var(--green-primary);"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2" style="color: var(--green-primary);">WhatsApp</h4>
+                                <p class="text-gray-600">(11) 97049-3968</p>
+                                <a href="https://wa.me/5511970493968" class="text-sm text-green-600 hover:underline">Clique para conversar</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--yellow-primary);">
+                                <i class="fas fa-envelope text-xl" style="color: var(--green-primary);"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2" style="color: var(--green-primary);">Email</h4>
+                                <p class="text-gray-600">contatosucatasgutierres@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--yellow-primary);">
+                                <i class="fas fa-map-marker-alt text-xl" style="color: var(--green-primary);"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2" style="color: var(--green-primary);">Endereço</h4>
+                                <p class="text-gray-600">AV NORDESTINA 6257</p>
+                                <p class="text-gray-600">Guaianases - São Paulo - SP</p>
+                                <p class="text-sm text-green-600 mt-1">Fazemos retiradas em São Paulo e Grande São Paulo</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: var(--yellow-primary);">
+                                <i class="fas fa-building text-xl" style="color: var(--green-primary);"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-2" style="color: var(--green-primary);">CNPJ</h4>
+                                <p class="text-gray-600">54.967.386/0001-34</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <a href="https://wa.me/5511970493968?text=Olá! Gostaria de mais informações sobre os serviços." class="btn-primary text-lg px-8 py-4">
+                            <i class="fab fa-whatsapp mr-2"></i>Falar no WhatsApp
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold mb-6" style="color: var(--green-primary);">Localização</h3>
+                    <div class="bg-gray-200 rounded-lg overflow-hidden" style="height: 400px;">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.8042089447574!2d-46.4165489!3d-23.5358855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce668f2b7c7ddb%3A0x8b0c4d5e6f4a1234!2sAv.%20Nordestina%2C%206257%20-%20Guaianases%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1625000000000!5m2!1spt-BR!2sbr" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <img src="https://page.gensparksite.com/v1/base64_upload/c5cb77d8af061ebb6500cf2f711f0e6a" alt="Sucatas Gutierres" class="h-10 w-auto">
+                        <span class="ml-3 text-xl font-bold">Sucatas Gutierres</span>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        Transformando resíduos em recursos há mais de 20 anos. Sustentabilidade e responsabilidade ambiental.
+                    </p>
+                    <p class="text-sm text-gray-400">CNPJ: 54.967.386/0001-34</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Serviços</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>Reciclagem de Cobre</li>
+                        <li>Reciclagem de Alumínio</li>
+                        <li>Reciclagem de Ferro</li>
+                        <li>Coleta Especializada</li>
+                        <li>Consultoria Ambiental</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contato</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><i class="fab fa-whatsapp mr-2"></i>(11) 97049-3968</li>
+                        <li><i class="fas fa-envelope mr-2"></i>contatosucatasgutierres@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>AV Nordestina 6257, Guaianases - SP</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Área de Atuação</h4>
+                    <p class="text-gray-300 mb-4">
+                        Atendemos toda São Paulo e Grande São Paulo com coleta especializada e serviços de reciclagem.
+                    </p>
+                    <a href="https://wa.me/5511970493968" class="btn-primary">
+                        <i class="fab fa-whatsapp mr-2"></i>Entre em Contato
+                    </a>
+                </div>
+            </div>
+            
+            <hr class="border-gray-700 my-8">
+            
+            <div class="text-center">
+                <p class="text-gray-300">
+                    © 2024 Sucatas Gutierres. Todos os direitos reservados. | 
+                    <span class="text-yellow-400">Ferro Velho Web - Transformamos Resíduos em Recursos</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
+    <script id="html_badge_script1">
+        window.__genspark_remove_badge_link = "https://www.genspark.ai/api/html_badge/" +
+            "remove_badge?token=To%2FBnjzloZ3UfQdcSaYfDiw78GFA3xZS0mpGOrE96SzUKdh2sML%2BqsQxIOktxjt41GSYPEokAU5P3PRNC0QvXDgzy488H6Vpf%2BB5ThKI2wN7WOviAeb9%2BsjbWh%2BE%2BfvpAaZOFJHm4f92cWzD8Ab9LHNUtTaiaERB%2FhcejezYYyX9KmYA1w4bXCk6kGUPtsNWPZmf%2BLpKgg7hQ6WUVePhvQkBQaS%2B1PVJgsQReBv4HENSOuLIzlwjH2D30NjH1KJgO%2BJT34ZLtHAmrByNdP1hiO2Eo8eO57%2B1oUKdCWoYfyE2WJyA8R0qwogk5FlCwqkvZ%2B79Gbh5fCG65ln7SZkCaFTPSdi1xRhpEe%2BFUHOIfYW6Bexx6uJreRNHjdIGCw1atxVhpi514sCMHxXdj5jH%2BT53%2BA%2BuVZlRyNh96XSNgH1SPl%2FNbjwWA27uWqnhaxaViKKUcga3Fy6kVVwAVaKp4ytjeJD5GfLGHkiFadB4AOiCjcv%2BHVD%2BD60i2cRbVBt8MoEKW2RyDmVDSwtGkFs5tholeayDoj5Wjpy2cDbJALY%3D";
+        window.__genspark_locale = "pt-BR";
+        window.__genspark_token = "To/BnjzloZ3UfQdcSaYfDiw78GFA3xZS0mpGOrE96SzUKdh2sML+qsQxIOktxjt41GSYPEokAU5P3PRNC0QvXDgzy488H6Vpf+B5ThKI2wN7WOviAeb9+sjbWh+E+fvpAaZOFJHm4f92cWzD8Ab9LHNUtTaiaERB/hcejezYYyX9KmYA1w4bXCk6kGUPtsNWPZmf+LpKgg7hQ6WUVePhvQkBQaS+1PVJgsQReBv4HENSOuLIzlwjH2D30NjH1KJgO+JT34ZLtHAmrByNdP1hiO2Eo8eO57+1oUKdCWoYfyE2WJyA8R0qwogk5FlCwqkvZ+79Gbh5fCG65ln7SZkCaFTPSdi1xRhpEe+FUHOIfYW6Bexx6uJreRNHjdIGCw1atxVhpi514sCMHxXdj5jH+T53+A+uVZlRyNh96XSNgH1SPl/NbjwWA27uWqnhaxaViKKUcga3Fy6kVVwAVaKp4ytjeJD5GfLGHkiFadB4AOiCjcv+HVD+D60i2cRbVBt8MoEKW2RyDmVDSwtGkFs5tholeayDoj5Wjpy2cDbJALY=";
+    </script>
+    
+    <script id="html_notice_dialog_script" src="https://www.genspark.ai/notice_dialog.js"></script>
+    
